@@ -1,0 +1,20 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FF Headshot Booster</title><style>body{margin:0;font-family:sans-serif;background:#0b1020;color:#fff}header{padding:28px 20px;background:linear-gradient(135deg,#ff6a00,#d90429)}h1{margin:0;font-size:32px}.sub{opacity:.9}main{padding:18px}.card{background:#171d33;border-radius:18px;padding:18px;margin:14px 0}button,a.btn{display:block;width:100%;box-sizing:border-box;text-align:center;background:#ff6a00;color:#fff;border:0;border-radius:14px;padding:16px;font-size:19px;font-weight:700;text-decoration:none}label{display:flex;justify-content:space-between;margin:14px 0 6px}input[type=range]{width:100%}.val{color:#ffb703;font-weight:700}.target{height:230px;background:#0f2a1d;border-radius:16px;position:relative;overflow:hidden}.dot{position:absolute;width:54px;height:54px;border-radius:50%;background:#ff2e63;border:6px solid #fff;cursor:pointer}#score{font-size:20px;font-weight:700}small{color:#cbd5e1}</style></head><body><header><h1>🎯 FF Headshot Booster</h1><p class="sub">Sensitivity • Smooth Settings • Aim Practice</p></header><main>
+<div class="card"><h2>Free Fire চালু করুন</h2><p>আগে background app বন্ধ করুন, তারপর game চালু করুন।</p><a class="btn" href="fflaunch://open">▶ Free Fire Open করুন</a></div>
+<div class="card"><h2>Headshot Sensitivity</h2><p>নিজের ফোন অনুযায়ী ঠিক করে Save করুন।</p>
+<label>General <span class="val" id="v0"></span></label><input type="range" min="0" max="200" id="s0">
+<label>Red Dot <span class="val" id="v1"></span></label><input type="range" min="0" max="200" id="s1">
+<label>2x Scope <span class="val" id="v2"></span></label><input type="range" min="0" max="200" id="s2">
+<label>4x Scope <span class="val" id="v3"></span></label><input type="range" min="0" max="200" id="s3">
+<label>AWM Scope <span class="val" id="v4"></span></label><input type="range" min="0" max="200" id="s4">
+<label>Free Look <span class="val" id="v5"></span></label><input type="range" min="0" max="200" id="s5">
+<button onclick="save()">Settings Save করুন</button><p id="saved"></p></div>
+<div class="card"><h2>Aim Practice</h2><p id="score">Score: 0</p><div class="target" id="area"><div class="dot" id="dot"></div></div><p><small>লাল target-এ দ্রুত tap করুন। প্রতিদিন ১০ মিনিট practice করুন।</small></p></div>
+<div class="card"><h2>Smooth Settings</h2><ul><li>Graphics: Smooth</li><li>High FPS: On / Ultra</li><li>Shadow: Off</li><li>Filter: Classic</li><li>Fire button size: 45–55%</li><li>Drag headshot: fire button উপরের দিকে টানুন</li></ul><p><small>এটি বৈধ practice/settings app; কোনো aimbot বা cheat নেই এবং headshot guarantee দেয় না।</small></p></div>
+</main><script>
+const def=[185,175,165,155,120,150];let score=0;
+for(let i=0;i<6;i++){let e=document.getElementById('s'+i);e.value=localStorage.getItem('ff'+i)||def[i];let upd=()=>document.getElementById('v'+i).textContent=e.value;e.oninput=upd;upd()}
+function save(){for(let i=0;i<6;i++)localStorage.setItem('ff'+i,document.getElementById('s'+i).value);document.getElementById('saved').textContent='✅ Save হয়েছে। এই সংখ্যাগুলো Free Fire Settings-এ বসান।'}
+const dot=document.getElementById('dot'),area=document.getElementById('area');
+function move(){dot.style.left=Math.random()*(area.clientWidth-66)+'px';dot.style.top=Math.random()*(area.clientHeight-66)+'px'}
+dot.onclick=()=>{score++;document.getElementById('score').textContent='Score: '+score;move()};move();
+</script></body></html>
